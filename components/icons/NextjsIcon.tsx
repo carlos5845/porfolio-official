@@ -35,6 +35,14 @@ export function NextjsIcon({ className }: { className?: string }) {
         />
         <rect x="115" y="54" width="12" height="72" fill={`url(#${grad2Id})`} />
       </g>
+      <circle
+        cx="90"
+        cy="90"
+        r="87"
+        stroke="currentColor"
+        strokeOpacity="0.24"
+        strokeWidth="4"
+      />
       <defs>
         <linearGradient
           id={grad1Id}

@@ -4,86 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
-import ScrollTrigger from "gsap/ScrollTrigger";
 import gsap from "gsap";
-import { useRouter } from "next/navigation";
+import { usePageTransition } from "@/components/providers/TransitionProvider";
 
-gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
+gsap.registerPlugin(useGSAP, SplitText);
 
 export default function Navbar() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isTransitioningRef = useRef(false);
   const [open, setOpen] = useState(false);
-  const router = useRouter();
+  const { navigateWithCurtain } = usePageTransition();
 
   const handleTransition = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-
-    if (isTransitioningRef.current) return;
-    isTransitioningRef.current = true;
-
-    // Bloquear clicks durante la transición
-    gsap.killTweensOf(".transition-panel");
-    gsap.set(".transition-panel-container", { pointerEvents: "auto" });
-
-    gsap.to(".transition-panel", {
-      yPercent: -100, // Sube desde top: 100% para cubrir la pantalla
-      duration: 0.7,
-      stagger: 0.05,
-      ease: "power4.inOut",
-      onComplete: () => {
-        // Desbloquear el scroll ANTES de navegar (crítico en móviles iOS/Android)
-        document.body.style.overflow = "";
-        document.documentElement.style.overflow = "";
-        setOpen(false);
-
-        const performNavigation = () => {
-          if (href.startsWith("#")) {
-            const section = document.querySelector<HTMLElement>(href);
-            if (section) {
-              const targetTop =
-                href === "#home"
-                  ? 0
-                  : section.getBoundingClientRect().top + window.scrollY;
-              window.scrollTo({ top: targetTop, behavior: "auto" });
-              window.history.replaceState(null, "", href);
-              ScrollTrigger.update();
-            } else {
-              router.push(`/${href}`);
-            }
-          } else {
-            router.push(href);
-          }
-        };
-
-        // Esperar al siguiente frame tras desbloquear overflow y cerrar el menú
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            performNavigation();
-
-            // Animar paneles hacia afuera
-            setTimeout(() => {
-              gsap.to(".transition-panel", {
-                yPercent: -200, // Sube para desaparecer por arriba
-                duration: 0.7,
-                stagger: 0.05,
-                ease: "power4.inOut",
-                onComplete: () => {
-                  // Resetear posición
-                  gsap.set(".transition-panel", { yPercent: 0 });
-                  gsap.set(".transition-panel-container", {
-                    pointerEvents: "none",
-                  });
-                  isTransitioningRef.current = false;
-                },
-              });
-            }, 120);
-          });
-        });
-      },
+    navigateWithCurtain(href, {
+      onBeforeNavigate: () => setOpen(false),
     });
   };
 
@@ -128,6 +66,7 @@ export default function Navbar() {
       <nav className="fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-8 py-6 backdrop-blur-md">
         <Link
           href="/"
+          onClick={(e) => handleTransition(e, "/")}
           className="nav-brand tracking-[0.2em] font-heading text-[clamp(30px,30px,11px)] z-[200] relative text-foreground mix-blend-normal"
         >
           CARLOSJS
@@ -208,17 +147,6 @@ export default function Navbar() {
             ))}
           </ul>
         </div>
-      </div>
-
-      {/* Transition Panels */}
-      <div className="transition-panel-container fixed inset-0 z-[9999] pointer-events-none flex">
-        {[1, 2, 3, 4, 5].map((i) => (
-          <div
-            key={i}
-            className="transition-panel w-1/5 h-dvh bg-foreground absolute top-full"
-            style={{ left: `${(i - 1) * 20}%` }}
-          ></div>
-        ))}
       </div>
     </div>
   );

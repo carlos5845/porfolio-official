@@ -5,7 +5,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
-import { Github, Linkedin } from "@thesvg/react";
+import { Linkedin } from "@thesvg/react";
+import { GithubIcon } from "@/components/icons/GithubIcon";
 import owo from "@/public/profile/owo.png";
 import Image from "next/image";
 
@@ -139,7 +140,7 @@ export function ContactSection() {
               rel="noopener noreferrer"
               className="social-link inline-flex items-center gap-2 text-sm font-mono tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors"
             >
-              <Github className="w-4 h-4" />
+              <GithubIcon className="w-4 h-4" />
               <span>GitHub</span>
             </a>
             <a

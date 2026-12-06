@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Righteous, Roboto_Flex } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
+import { TransitionProvider } from "@/components/providers/TransitionProvider";
 
 const righteousSans = Righteous({
   variable: "--font-righteous",
@@ -35,10 +36,12 @@ export default function RootLayout({
       className={`${righteousSans.variable} ${roboto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <header>
-          <Navbar />
-        </header>
-        {children}
+        <TransitionProvider>
+          <header>
+            <Navbar />
+          </header>
+          {children}
+        </TransitionProvider>
       </body>
     </html>
   );
