@@ -6,86 +6,137 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import {
   Nextdotjs,
   TailwindCss,
   Gsap,
   React as ReactSvg,
   Laravel,
-  Php,
-  Postgresql,
   Python,
   ScikitLearn,
-  Pandas,
   Numpy,
+  Supabase,
+  Typescript,
+  Github,
+  Jupyter,
 } from "@thesvg/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const projects = [
+interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  technologies: { name: string; icon: React.ComponentType<{ className?: string }> }[];
+  color: string;
+  img: string | null;
+  demoUrl: string | null;
+  githubUrl: string;
+}
+
+const projects: ProjectItem[] = [
   {
     id: "01",
+    title: "PunoMóvil — Transporte Inteligente",
+    category: "Full Stack / Mapas & Movilidad",
+    description:
+      "Plataforma web inteligente de transporte público para toda la región Puno (urbano, interurbano, interprovincial y lacustre) con mapas interactivos, escáner QR y analítica.",
+    technologies: [
+      { name: "Next.js", icon: Nextdotjs },
+      { name: "TypeScript", icon: Typescript },
+      { name: "Supabase", icon: Supabase },
+      { name: "TailwindCSS", icon: TailwindCss },
+    ],
+    color: "from-emerald-500/20 to-cyan-500/20",
+    img: null,
+    demoUrl: null,
+    githubUrl: "https://github.com/carlos5845/puno-movil",
+  },
+  {
+    id: "02",
     title: "Statcont — Consultoría Empresarial",
     category: "Full Stack / Co-fundador",
     description:
-      "Plataforma web de alto rendimiento para agencia de consultoría con diseño minimalista, arquitectura moderna y presencia de marca.",
+      "Plataforma web de alto rendimiento para agencia de consultoría con diseño minimalista, animaciones GSAP, arquitectura moderna y presencia de marca.",
     technologies: [
       { name: "Next.js", icon: Nextdotjs },
+      { name: "TypeScript", icon: Typescript },
       { name: "TailwindCSS", icon: TailwindCss },
       { name: "GSAP", icon: Gsap },
     ],
     color: "from-blue-500/20 to-purple-500/20",
     img: "/proyects/statcont.png",
-    link: "https://landing-agency-statcont.vercel.app",
-  },
-  {
-    id: "02",
-    title: "Catálogo Web — Cevichería Manolo’s",
-    category: "Web App / Frontend Cinemático",
-    description:
-      "Plataforma gastronómica responsiva con carrusel infinito interactivo, filtrado dinámico de productos y experiencia cinemática.",
-    technologies: [
-      { name: "Next.js", icon: Nextdotjs },
-      { name: "React", icon: ReactSvg },
-      { name: "TailwindCSS", icon: TailwindCss },
-      { name: "GSAP", icon: Gsap },
-    ],
-    color: "from-orange-500/20 to-amber-500/20",
-    img: "/proyects/fondo-hero.png",
-    link: "#",
+    demoUrl: "https://landing-agency-statcont.vercel.app",
+    githubUrl: "https://github.com/carlos5845/landing-agency",
   },
   {
     id: "03",
-    title: "Sistema de Inventario Multisucursal",
-    category: "Backend & Gestión Administrativa",
+    title: "Facturación Electrónica (SUNAT)",
+    category: "Full Stack / Backend Empresarial",
     description:
-      "Sistema para gestión integral de existencias, control de transferencias seguras entre múltiples almacenes y generación de reportes de auditoría.",
+      "Sistema integral para emisión, gestión y envío de comprobantes electrónicos hacia SUNAT, con autenticación segura y paneles administrativos modernos.",
     technologies: [
       { name: "Laravel", icon: Laravel },
-      { name: "PHP", icon: Php },
-      { name: "PostgreSQL", icon: Postgresql },
+      { name: "React", icon: ReactSvg },
+      { name: "TypeScript", icon: Typescript },
       { name: "TailwindCSS", icon: TailwindCss },
     ],
     color: "from-rose-500/20 to-red-600/20",
     img: null,
-    link: "#",
+    demoUrl: null,
+    githubUrl: "https://github.com/carlos5845/sistemadefacturacion",
   },
   {
     id: "04",
-    title: "Clasificación de Granos (Machine Learning)",
+    title: "Catálogo Web — Cevichería Manolo’s",
+    category: "Web App / Frontend Cinemático",
+    description:
+      "Plataforma gastronómica responsiva con carrusel interactivo, filtrado dinámico de platos, backend en Supabase y experiencia visual con GSAP.",
+    technologies: [
+      { name: "Next.js", icon: Nextdotjs },
+      { name: "React", icon: ReactSvg },
+      { name: "Supabase", icon: Supabase },
+      { name: "GSAP", icon: Gsap },
+    ],
+    color: "from-orange-500/20 to-amber-500/20",
+    img: "/proyects/fondo-hero.png",
+    demoUrl: null,
+    githubUrl: "https://github.com/carlos5845/menu",
+  },
+  {
+    id: "05",
+    title: "Gestión de Inventario & Ventas",
+    category: "Full Stack / Comercio & Analítica",
+    description:
+      "Aplicación web para administración integral de inventario, ventas, facturación y clientes con dashboards interactivos y sincronización en tiempo real.",
+    technologies: [
+      { name: "Next.js", icon: Nextdotjs },
+      { name: "TypeScript", icon: Typescript },
+      { name: "Supabase", icon: Supabase },
+      { name: "TailwindCSS", icon: TailwindCss },
+    ],
+    color: "from-indigo-500/20 to-sky-500/20",
+    img: null,
+    demoUrl: "https://sistema-de-gestion.vercel.app/",
+    githubUrl: "https://github.com/carlos5845/tienda-ofi",
+  },
+  {
+    id: "06",
+    title: "Red Neuronal Convolucional (LeNet)",
     category: "Inteligencia Artificial & Datos",
     description:
-      "Implementación de un Perceptrón Multicapa (MLP) para clasificación y predicción automática de semillas y frejoles mediante análisis estadístico.",
+      "Implementación y entrenamiento de arquitectura neuronal convolucional LeNet en notebooks interactivos para clasificación de imágenes y aprendizaje profundo.",
     technologies: [
       { name: "Python", icon: Python },
+      { name: "Jupyter", icon: Jupyter },
       { name: "Scikit-Learn", icon: ScikitLearn },
-      { name: "Pandas", icon: Pandas },
       { name: "NumPy", icon: Numpy },
     ],
-    color: "from-emerald-500/20 to-teal-500/20",
+    color: "from-teal-500/20 to-emerald-600/20",
     img: null,
-    link: "#",
+    demoUrl: null,
+    githubUrl: "https://github.com/carlos5845/letnet",
   },
 ];
 
@@ -164,14 +215,25 @@ export function ProjectsSection() {
           >
             {/* Project Image / Placeholder */}
             <div className="relative w-full h-[45vh] md:h-[50vh] shrink-0 overflow-hidden rounded-2xl bg-muted border border-border">
-              <div className="absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-background/30 backdrop-blur-sm flex items-center justify-center">
-                <Link
-                  href={project.link}
-                  target={project.link.startsWith("http") ? "_blank" : undefined}
-                  className="flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-full font-medium hover:scale-105 transition-transform duration-300"
+              <div className="absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-background/40 backdrop-blur-sm flex flex-wrap items-center justify-center gap-3 p-4">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full font-medium text-sm hover:scale-105 transition-transform duration-300 shadow-lg"
+                  >
+                    Ver Demo <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 bg-foreground text-background px-5 py-2.5 rounded-full font-medium text-sm hover:scale-105 transition-transform duration-300 shadow-lg"
                 >
-                  Ver Proyecto <ArrowUpRight className="w-5 h-5" />
-                </Link>
+                  <Github className="w-4 h-4" /> GitHub
+                </a>
               </div>
 
               <div
@@ -219,6 +281,26 @@ export function ProjectsSection() {
                 <p className="text-sm md:text-base text-muted-foreground font-light max-w-md leading-relaxed">
                   {project.description}
                 </p>
+                <div className="flex flex-wrap items-center gap-3 mt-4">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium px-4 py-2 rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+                    >
+                      Ver Demo <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium px-4 py-2 rounded-full border border-border bg-secondary/70 text-foreground hover:border-primary/60 transition-colors"
+                  >
+                    <Github className="w-4 h-4" /> Código en GitHub
+                  </a>
+                </div>
               </div>
               <div className="flex flex-wrap gap-2 md:max-w-[260px] justify-start md:justify-end">
                 {project.technologies.map((tech) => {
