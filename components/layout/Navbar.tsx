@@ -4,11 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import { useRouter } from "next/navigation";
 
+gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
+
 export default function Navbar() {
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isTransitioningRef = useRef(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
@@ -18,41 +22,67 @@ export default function Navbar() {
   ) => {
     e.preventDefault();
 
+    if (isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
+
     // Bloquear clicks durante la transición
+    gsap.killTweensOf(".transition-panel");
     gsap.set(".transition-panel-container", { pointerEvents: "auto" });
 
     gsap.to(".transition-panel", {
       yPercent: -100, // Sube desde top: 100% para cubrir la pantalla
-      duration: 0.8,
+      duration: 0.7,
       stagger: 0.05,
       ease: "power4.inOut",
       onComplete: () => {
-        // Ejecutar navegación
-        if (href.startsWith("#")) {
-          const section = document.querySelector(href);
-          if (section) section.scrollIntoView({ behavior: "instant" });
-        } else {
-          router.push(href);
-        }
-
+        // Desbloquear el scroll ANTES de navegar (crítico en móviles iOS/Android)
+        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
         setOpen(false);
 
-        // Esperar renderizado y animar hacia afuera
-        setTimeout(() => {
-          gsap.to(".transition-panel", {
-            yPercent: -200, // Sube para desaparecer por arriba
-            duration: 0.8,
-            stagger: 0.05,
-            ease: "power4.inOut",
-            onComplete: () => {
-              // Resetear posición
-              gsap.set(".transition-panel", { yPercent: 0 });
-              gsap.set(".transition-panel-container", {
-                pointerEvents: "none",
+        const performNavigation = () => {
+          if (href.startsWith("#")) {
+            const section = document.querySelector<HTMLElement>(href);
+            if (section) {
+              const targetTop =
+                href === "#home"
+                  ? 0
+                  : section.getBoundingClientRect().top + window.scrollY;
+              window.scrollTo({ top: targetTop, behavior: "auto" });
+              window.history.replaceState(null, "", href);
+              ScrollTrigger.update();
+            } else {
+              router.push(`/${href}`);
+            }
+          } else {
+            router.push(href);
+          }
+        };
+
+        // Esperar al siguiente frame tras desbloquear overflow y cerrar el menú
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            performNavigation();
+
+            // Animar paneles hacia afuera
+            setTimeout(() => {
+              gsap.to(".transition-panel", {
+                yPercent: -200, // Sube para desaparecer por arriba
+                duration: 0.7,
+                stagger: 0.05,
+                ease: "power4.inOut",
+                onComplete: () => {
+                  // Resetear posición
+                  gsap.set(".transition-panel", { yPercent: 0 });
+                  gsap.set(".transition-panel-container", {
+                    pointerEvents: "none",
+                  });
+                  isTransitioningRef.current = false;
+                },
               });
-            },
+            }, 120);
           });
-        }, 100);
+        });
       },
     });
   };
@@ -150,7 +180,7 @@ export default function Navbar() {
                 key={item.href}
                 className="overflow-hidden border-t border-foreground/20 last:border-b"
               >
-                <Link
+                <a
                   href={item.href}
                   onClick={(e) => handleTransition(e, item.href)}
                   className="group flex items-center justify-between py-6 font-bold text-primary-foreground no-underline hover:opacity-70 transition-opacity"
@@ -165,7 +195,7 @@ export default function Navbar() {
                   <span className="text-2xl opacity-30 inline-block -rotate-45 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
                     →
                   </span>
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -177,7 +207,7 @@ export default function Navbar() {
         {[1, 2, 3, 4, 5].map((i) => (
           <div
             key={i}
-            className="transition-panel w-1/5 h-screen bg-foreground absolute top-full"
+            className="transition-panel w-1/5 h-dvh bg-foreground absolute top-full"
             style={{ left: `${(i - 1) * 20}%` }}
           ></div>
         ))}
