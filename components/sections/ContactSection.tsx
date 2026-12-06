@@ -135,7 +135,7 @@ export function ContactSection() {
         <div className="w-full mt-24 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-wrap items-center gap-6 md:gap-8">
             <a
-              href="https://github.com"
+              href="https://github.com/carlos5845"
               target="_blank"
               rel="noopener noreferrer"
               className="social-link inline-flex items-center gap-2 text-sm font-mono tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors"
@@ -144,7 +144,7 @@ export function ContactSection() {
               <span>GitHub</span>
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/carlos-david-chata-109b642b6"
               target="_blank"
               rel="noopener noreferrer"
               className="social-link inline-flex items-center gap-2 text-sm font-mono tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors"
