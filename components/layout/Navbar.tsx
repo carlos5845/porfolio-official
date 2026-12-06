@@ -87,19 +87,26 @@ export default function Navbar() {
     });
   };
 
-  useGSAP(() => {
-    const split = new SplitText(".nat", {
-      type: "chars",
-    });
-    gsap.from(split.chars, {
-      y: 100,
-      opacity: 0,
-      stagger: 0.05,
-      duration: 1,
-      ease: "power4.out",
-      delay: 2,
-    });
-  });
+  useGSAP(
+    () => {
+      const split = new SplitText(".nav-brand", {
+        type: "chars",
+      });
+      gsap.from(split.chars, {
+        y: 100,
+        opacity: 0,
+        stagger: 0.05,
+        duration: 1,
+        ease: "power4.out",
+        delay: 2,
+      });
+
+      return () => {
+        split.revert();
+      };
+    },
+    { scope: containerRef },
+  );
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -118,16 +125,17 @@ export default function Navbar() {
 
   return (
     <div className="" ref={containerRef}>
-      <nav className="fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-8 py-6  nat backdrop-blur-md">
+      <nav className="fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-8 py-6 backdrop-blur-md">
         <Link
           href="/"
-          className=" tracking-[0.2em] font-heading text-[clamp(30px,30px,11px)] z-[200] relative text-foreground mix-blend-normal"
+          className="nav-brand tracking-[0.2em] font-heading text-[clamp(30px,30px,11px)] z-[200] relative text-foreground mix-blend-normal"
         >
           CARLOSJS
         </Link>
 
         <button
-          onClick={() => setOpen(!open)}
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={open}
           className="relative z-[200] bg-transparent border-none cursor-pointer group"
@@ -155,7 +163,7 @@ export default function Navbar() {
       {/* Overlay */}
       <div
         aria-hidden={!open}
-        className="fixed inset-0 z-50 bg-pine-teal-600 overflow-y-auto transition-[clip-path] duration-700 ease-[cubic-bezier(0.77,0,0.175,1)]"
+        className="fixed inset-0 z-[90] bg-pine-teal-600 overflow-y-auto transition-[clip-path] duration-700 ease-[cubic-bezier(0.77,0,0.175,1)]"
         style={{
           clipPath: open
             ? "circle(150% at calc(100% - 3rem) 3rem)"

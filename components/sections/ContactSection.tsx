@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { Github, Linkedin } from "@thesvg/react";
-import owo from "@/public/owo.png";
+import owo from "@/public/profile/owo.png";
 import Image from "next/image";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);

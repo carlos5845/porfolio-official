@@ -196,7 +196,7 @@ export function HeroSection() {
       </div>
 
       <Image
-        src="/proyects/fondo-hero.png"
+        src="/projects/fondo-hero.png"
         alt="Hero"
         width={1920}
         height={1080}

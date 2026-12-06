@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   description:
     "Portafolio profesional de Carlos David Quispe Chata. Estudiante de Ingeniería de Sistemas en la Universidad Nacional del Altiplano. Desarrollo de software, arquitectura backend, bases de datos y Machine Learning.",
   icons: {
-    icon: "/logo_porfolio.jpg",
-    shortcut: "/logo_porfolio.jpg",
-    apple: "/logo_porfolio.jpg",
+    icon: "/profile/logo_porfolio.jpg",
+    shortcut: "/profile/logo_porfolio.jpg",
+    apple: "/profile/logo_porfolio.jpg",
   },
 };
 

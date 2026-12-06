@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { Database, GraduationCap, Languages } from "lucide-react";
-import personalFigure from "@/public/personal_figure.png";
+import personalFigure from "@/public/profile/personal_figure.png";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 

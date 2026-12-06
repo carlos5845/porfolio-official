@@ -7,7 +7,6 @@ import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import {
-  Nextdotjs,
   TailwindCss,
   Gsap,
   React as ReactSvg,
@@ -20,6 +19,7 @@ import {
   Github,
   Jupyter,
 } from "@thesvg/react";
+import { NextjsIcon } from "@/components/icons/NextjsIcon";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -43,7 +43,7 @@ const projects: ProjectItem[] = [
     description:
       "Plataforma web inteligente de transporte público para toda la región Puno (urbano, interurbano, interprovincial y lacustre) con mapas interactivos, escáner QR y analítica.",
     technologies: [
-      { name: "Next.js", icon: Nextdotjs },
+      { name: "Next.js", icon: NextjsIcon },
       { name: "TypeScript", icon: Typescript },
       { name: "Supabase", icon: Supabase },
       { name: "TailwindCSS", icon: TailwindCss },
@@ -60,13 +60,13 @@ const projects: ProjectItem[] = [
     description:
       "Plataforma web de alto rendimiento para agencia de consultoría con diseño minimalista, animaciones GSAP, arquitectura moderna y presencia de marca.",
     technologies: [
-      { name: "Next.js", icon: Nextdotjs },
+      { name: "Next.js", icon: NextjsIcon },
       { name: "TypeScript", icon: Typescript },
       { name: "TailwindCSS", icon: TailwindCss },
       { name: "GSAP", icon: Gsap },
     ],
     color: "from-blue-500/20 to-purple-500/20",
-    img: "/proyects/statcont.png",
+    img: "/projects/statcont.png",
     demoUrl: "https://landing-agency-statcont.vercel.app",
     githubUrl: "https://github.com/carlos5845/landing-agency",
   },
@@ -94,13 +94,13 @@ const projects: ProjectItem[] = [
     description:
       "Plataforma gastronómica responsiva con carrusel interactivo, filtrado dinámico de platos, backend en Supabase y experiencia visual con GSAP.",
     technologies: [
-      { name: "Next.js", icon: Nextdotjs },
+      { name: "Next.js", icon: NextjsIcon },
       { name: "React", icon: ReactSvg },
       { name: "Supabase", icon: Supabase },
       { name: "GSAP", icon: Gsap },
     ],
     color: "from-orange-500/20 to-amber-500/20",
-    img: "/proyects/fondo-hero.png",
+    img: "/projects/fondo-hero.png",
     demoUrl: null,
     githubUrl: "https://github.com/carlos5845/menu",
   },
@@ -111,7 +111,7 @@ const projects: ProjectItem[] = [
     description:
       "Aplicación web para administración integral de inventario, ventas, facturación y clientes con dashboards interactivos y sincronización en tiempo real.",
     technologies: [
-      { name: "Next.js", icon: Nextdotjs },
+      { name: "Next.js", icon: NextjsIcon },
       { name: "TypeScript", icon: Typescript },
       { name: "Supabase", icon: Supabase },
       { name: "TailwindCSS", icon: TailwindCss },

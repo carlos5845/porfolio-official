@@ -13,11 +13,11 @@ import {
   Postgresql,
   Mysql,
   React as ReactSvg,
-  Nextdotjs,
   TailwindCss,
   Linux,
   ScikitLearn,
 } from "@thesvg/react";
+import { NextjsIcon } from "@/components/icons/NextjsIcon";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -52,7 +52,7 @@ const skills = [
     color: "text-foreground",
     position: "right-[8%] md:right-[15%] top-[23%] md:top-[22%]",
     speed: 0.09,
-    logo: <Nextdotjs />,
+    logo: <NextjsIcon />,
   },
   {
     name: "PHP",

@@ -42,7 +42,7 @@ const EVENTS_DATA: EventItem[] = [
     date: "2024",
     description:
       "Conferencias magistrales sobre arquitecturas modernas de microservicios, bases de datos distribuidas y tendencias emergentes en Inteligencia Artificial aplicada.",
-    image: "/programa.png",
+    image: "/events/programa.png",
     colSpan: "col-span-1 md:col-span-2",
     color: "from-blue-600/30 via-indigo-950 to-background",
   },
@@ -55,7 +55,7 @@ const EVENTS_DATA: EventItem[] = [
     date: "2024",
     description:
       "Desarrollo intensivo de plataformas para automatización administrativa y trazabilidad de inventarios con Laravel y bases relacionales.",
-    image: "/pro2.png",
+    image: "/events/pro2.png",
     colSpan: "col-span-1 md:col-span-1",
     color: "from-orange-600/30 via-amber-950 to-background",
   },
