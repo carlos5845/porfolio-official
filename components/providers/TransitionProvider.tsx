@@ -40,6 +40,7 @@ export function TransitionProvider({
   const pendingPathRef = useRef<string | null>(null);
   const pendingHashRef = useRef<string | null>(null);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const panelContainerRef = useRef<HTMLDivElement>(null);
 
   const revealCurtain = useCallback(() => {
@@ -72,6 +73,11 @@ export function TransitionProvider({
     document.body.style.overflow = "";
     document.documentElement.style.overflow = "";
 
+    // Reset inmediato al tope si no hay hash (evita que Next.js mantenga scrollY anterior en páginas con hero sticky)
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (hash) {
@@ -83,12 +89,12 @@ export function TransitionProvider({
                 : section.getBoundingClientRect().top + window.scrollY;
             window.scrollTo({ top: targetTop, behavior: "auto" });
             window.history.replaceState(null, "", hash);
-            ScrollTrigger.update();
+            ScrollTrigger.refresh();
             return;
           }
         }
         window.scrollTo({ top: 0, behavior: "auto" });
-        ScrollTrigger.update();
+        ScrollTrigger.refresh();
       });
     });
   }, []);
@@ -109,11 +115,11 @@ export function TransitionProvider({
 
       scrollToHashOrTop(targetHash);
 
-      const revealTimer = setTimeout(() => {
+      if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = setTimeout(() => {
+        revealTimerRef.current = null;
         revealCurtain();
-      }, 90);
-
-      return () => clearTimeout(revealTimer);
+      }, 100);
     }
   }, [pathname, revealCurtain, scrollToHashOrTop]);
 
@@ -160,7 +166,7 @@ export function TransitionProvider({
             // If hash doesn't exist on current route (e.g. /proyectos/statcont), go to /#hash
             pendingPathRef.current = "/";
             pendingHashRef.current = href;
-            router.push(`/${href}`);
+            router.push(`/${href}`, { scroll: false });
           } else {
             // 2. Route navigation (/proyectos/..., /#projects, /nosotros, /)
             const [rawPath, rawHash] = href.split("#");
@@ -169,7 +175,9 @@ export function TransitionProvider({
 
             if (targetPath === pathname) {
               scrollToHashOrTop(targetHash);
-              setTimeout(() => {
+              if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
+              revealTimerRef.current = setTimeout(() => {
+                revealTimerRef.current = null;
                 revealCurtain();
               }, 110);
               return;
@@ -177,7 +185,7 @@ export function TransitionProvider({
 
             pendingPathRef.current = targetPath;
             pendingHashRef.current = targetHash;
-            router.push(href);
+            router.push(href, { scroll: false });
           }
 
           // Safety fallback in case navigation is very slow or cancelled

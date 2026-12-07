@@ -131,16 +131,14 @@ export function SkillsSection() {
         ".skill-item",
         {
           opacity: 0,
-          scale: 0.5,
-          y: 80,
-          filter: "blur(15px)",
+          scale: 0.7,
+          y: 60,
         },
         {
           opacity: 1,
           scale: 1,
           y: 0,
-          filter: "blur(0px)",
-          duration: 1.8,
+          duration: 1.4,
           stagger: 0.12,
           ease: "expo.out",
           scrollTrigger: {

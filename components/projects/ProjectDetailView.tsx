@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -46,14 +46,40 @@ function MockupFrame({
   device,
   color,
   technologies,
+  standalone = false,
 }: {
   src: string | null;
   title: string;
   device: "desktop" | "mobile";
   color: string;
   technologies: ProjectDetail["technologies"];
+  standalone?: boolean;
 }) {
   const isMobile = device === "mobile";
+
+  // Standalone 3D transparent device mockup (sin doble barra de ventana ni recortes)
+  if (standalone && src) {
+    return (
+      <div className="relative w-full rounded-3xl border border-border/70 bg-card/40 overflow-hidden p-6 md:p-10 flex items-center justify-center">
+        <div
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${color} opacity-40`}
+        />
+        <div
+          className={`relative w-full ${
+            isMobile ? "h-[380px] md:h-[460px]" : "h-[300px] sm:h-[380px] md:h-[460px]"
+          }`}
+        >
+          <Image
+            src={src}
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 92vw, 45vw"
+            className="object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.65)]"
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -130,7 +156,6 @@ export function ProjectDetailView({
   nextProject,
 }: ProjectDetailViewProps) {
   const containerRef = useRef<HTMLElement>(null);
-  const [imageReady, setImageReady] = useState(!project.coverImage);
   const { phase, navigateWithCurtain } = usePageTransition();
   const canReveal = phase === "revealing" || phase === "idle";
 
@@ -148,20 +173,20 @@ export function ProjectDetailView({
     navigateWithCurtain(href);
   };
 
-  // 1. Tranquil Full-Screen Hero Image Appearance (runs once without being killed on revealing -> idle)
+  // 1. Subtle, immediate Full-Screen Hero micro-zoom (zero delay, no clip inset)
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(".hero-zoom-target", { scale: 1, opacity: 1 });
+        gsap.set(".hero-zoom-target", { scale: 1 });
         gsap.set(".hero-scroll-cue", { y: 0, opacity: 1 });
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (!canReveal || !imageReady) {
-          gsap.set(".hero-zoom-target", { scale: 1.12, opacity: 0 });
-          gsap.set(".hero-scroll-cue", { y: 16, opacity: 0 });
+        if (!canReveal) {
+          gsap.set(".hero-zoom-target", { scale: 1.04 });
+          gsap.set(".hero-scroll-cue", { y: 10, opacity: 0 });
           return;
         }
 
@@ -169,34 +194,22 @@ export function ProjectDetailView({
           defaults: { ease: "power2.out" },
         });
 
-        tl.addLabel("imageReveal", 0.15)
-          .fromTo(
-            ".hero-zoom-target",
-            { scale: 1.12, opacity: 0 },
-            {
-              scale: 1,
-              opacity: 1,
-              duration: 1.65,
-              ease: "power2.out",
-            },
-            "imageReveal",
-          )
-          .fromTo(
-            ".hero-scroll-cue",
-            { y: 16, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 1.1,
-              ease: "power2.out",
-            },
-            "imageReveal+=0.9",
-          );
+        tl.fromTo(
+          ".hero-zoom-target",
+          { scale: 1.04 },
+          { scale: 1, duration: 0.9, ease: "power2.out" },
+          0,
+        ).fromTo(
+          ".hero-scroll-cue",
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+          0.35,
+        );
       });
 
       return () => mm.revert();
     },
-    { scope: containerRef, dependencies: [canReveal, imageReady, project.slug] },
+    { scope: containerRef, dependencies: [canReveal, project.slug] },
   );
 
   // 2. Calm Scroll-Triggered Reveals for ALL information sections below the hero image
@@ -311,15 +324,17 @@ export function ProjectDetailView({
       ref={containerRef}
       className="min-h-screen bg-onyx-950 text-foreground"
     >
-      {/* FULL-SCREEN STICKY HERO IMAGE (queda fija detrás mientras sube la capa de información) */}
+      {/* FULL-SCREEN STICKY HERO IMAGE (ocupa todo el espacio debajo del Navbar, sin superponerse) */}
       <section
         aria-label={`Imagen principal de ${project.title}`}
-        className="project-fullscreen-hero sticky top-0 z-0 w-full h-dvh overflow-hidden bg-onyx-950"
+        className="project-fullscreen-hero sticky top-0 z-0 w-full h-dvh pt-24 overflow-hidden bg-onyx-950"
       >
         <div
-          className={`hero-parallax-layer relative w-full h-full bg-gradient-to-br ${project.color} flex items-center justify-center overflow-hidden will-change-transform`}
+          className={`hero-parallax-layer relative w-full h-full ${
+            project.coverImage ? "bg-onyx-950" : `bg-gradient-to-br ${project.color}`
+          } flex items-center justify-center overflow-hidden will-change-transform`}
         >
-          <div className="hero-zoom-target relative w-full h-full flex items-center justify-center will-change-transform opacity-0">
+          <div className="hero-zoom-target relative w-full h-full flex items-center justify-center will-change-transform">
             {project.coverImage ? (
               <Image
                 src={project.coverImage}
@@ -327,8 +342,6 @@ export function ProjectDetailView({
                 fill
                 priority
                 sizes="100vw"
-                onLoad={() => setImageReady(true)}
-                onError={() => setImageReady(true)}
                 className="object-cover"
               />
             ) : (
@@ -590,6 +603,7 @@ export function ProjectDetailView({
                   device={mockup.device}
                   color={project.color}
                   technologies={project.technologies}
+                  standalone={mockup.standalone}
                 />
                 <figcaption className="px-1 space-y-1">
                   <p className="text-base md:text-lg font-medium text-foreground">

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
@@ -11,7 +12,11 @@ gsap.registerPlugin(useGSAP, SplitText);
 
 export default function Navbar() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const { navigateWithCurtain } = usePageTransition();
 
   const handleTransition = (
@@ -27,19 +32,60 @@ export default function Navbar() {
 
   useGSAP(
     () => {
-      const split = new SplitText(".nav-brand", {
+      if (!navRef.current || !brandRef.current || !menuBtnRef.current) return;
+
+      const split = new SplitText(brandRef.current, {
         type: "chars",
       });
-      gsap.from(split.chars, {
-        y: 100,
-        opacity: 0,
-        stagger: 0.05,
-        duration: 1,
-        ease: "power4.out",
-        delay: 2,
-      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        split.chars,
+        { y: -50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.045,
+          duration: 0.85,
+          ease: "power4.out",
+        },
+        0,
+      ).fromTo(
+        menuBtnRef.current,
+        { y: -40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "power4.out",
+        },
+        0.16,
+      );
+
+      let played = false;
+      const triggerOnce = () => {
+        if (played) return;
+        played = true;
+        if (navRef.current) {
+          gsap.set(navRef.current, { opacity: 1 });
+        }
+        tl.play(0);
+      };
+
+      let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+
+      if (pathname === "/") {
+        window.addEventListener("hero-intro-done", triggerOnce, { once: true });
+        fallbackTimer = setTimeout(triggerOnce, 3800);
+      } else {
+        fallbackTimer = setTimeout(triggerOnce, 100);
+      }
 
       return () => {
+        window.removeEventListener("hero-intro-done", triggerOnce);
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        tl.kill();
         split.revert();
       };
     },
@@ -63,21 +109,26 @@ export default function Navbar() {
 
   return (
     <div className="" ref={containerRef}>
-      <nav className="fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-8 py-6 backdrop-blur-md">
+      <nav
+        ref={navRef}
+        className="nav-bar opacity-0 fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-8 py-6 bg-transparent text-foreground"
+      >
         <Link
+          ref={brandRef}
           href="/"
           onClick={(e) => handleTransition(e, "/")}
-          className="nav-brand tracking-[0.2em] font-heading text-[clamp(30px,30px,11px)] z-[200] relative text-foreground mix-blend-normal"
+          className="nav-brand tracking-[0.2em] font-heading text-[clamp(30px,30px,11px)] z-[200] relative text-foreground"
         >
           CARLOSJS
         </Link>
 
         <button
+          ref={menuBtnRef}
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={open}
-          className="relative z-[200] bg-transparent border-none cursor-pointer group"
+          className="nav-menu-btn relative z-[200] bg-transparent border-none cursor-pointer group text-foreground"
         >
           <div className="relative h-6 min-w-[80px] overflow-hidden font-bold tracking-[0.2em] text-foreground">
             <span

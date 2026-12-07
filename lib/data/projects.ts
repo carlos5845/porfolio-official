@@ -35,6 +35,7 @@ export interface ProjectMockup {
   title: string;
   caption: string;
   device: "desktop" | "mobile";
+  standalone?: boolean;
 }
 
 export interface ProjectImpact {
@@ -138,10 +139,10 @@ export const PROJECTS: ProjectDetail[] = [
         reason: "Interfaz adaptable con enfoque mobile-first para pasajeros.",
       },
     ],
-    coverImage: null,
+    coverImage: "/projects/puno-movil.png",
     mockups: [
       {
-        src: null,
+        src: "/projects/puno-movil.png",
         title: "Mapa de Rutas Regionales",
         caption:
           "Vista principal del mapa interactivo con trazado de corredores urbanos e interprovinciales.",
@@ -298,36 +299,41 @@ export const PROJECTS: ProjectDetail[] = [
   },
   {
     id: "03",
-    slug: "facturacion-sunat",
-    title: "Facturación Electrónica (SUNAT)",
+    slug: "simaq",
+    title: "SIMAQ — Sistema Multisucursal & Inventario Kardex",
     tagline:
-      "Sistema empresarial para la emisión, administración y envío de comprobantes electrónicos cumpliendo el flujo de SUNAT.",
-    category: "Full Stack / Backend Empresarial",
+      "Plataforma ERP multisucursal offline-first para gestión de repuestos de maquinaria, control de inventario Kardex, compras, ventas, lotes y transferencias entre almacenes.",
+    category: "Full Stack / ERP Multisucursal & PWA",
     year: "2026",
-    role: "Desarrollador Full Stack",
-    type: "Sistema SaaS / ERP",
-    status: "Open Source",
+    role: "Arquitecto Full Stack",
+    type: "Sistema ERP & PWA Offline-First",
+    status: "En Desarrollo",
     shortDescription:
-      "Sistema integral para emisión, gestión y envío de comprobantes electrónicos hacia SUNAT, con autenticación segura y paneles administrativos modernos.",
+      "SIMAQ es un sistema multisucursal de inventario de repuestos para maquinaria con control Kardex, trazabilidad por lotes, compras, ventas, operación PWA offline-first (Dexie) y seguridad con Passkeys y OTP.",
     problem:
-      "Pequeñas y medianas empresas requieren emitir boletas y facturas electrónicas de forma ordenada y trazable sin depender de procesos manuales propensos a errores tributarios.",
+      "Empresas de repuestos y maquinaria con múltiples sucursales y almacenes pierden trazabilidad en el movimiento de mercadería, enfrentan descuadres en transferencias y cajas, y se ven paralizadas ante caídas de conectividad.",
     solution:
-      "Se desarrolló una aplicación monolítica moderna con Laravel + Inertia.js + React, integrando gestión de clientes, catálogo de productos, emisión estructurada y control de usuarios.",
+      "Se diseñó SIMAQ sobre Laravel 13, Inertia.js v3 y React con un dominio de más de 80 modelos: inventario Kardex auditado, gestión por lotes, compras y ventas, transferencias con control de diferencias, sincronización offline-first mediante Dexie (IndexedDB) y autenticación con Passkeys, DNI y OTP.",
     features: [
       {
-        title: "Emisión de Comprobantes Electrónicos",
+        title: "Inventario Kardex & Trazabilidad por Lotes",
         description:
-          "Flujo guiado desde el registro del cliente hasta la generación y envío de facturas a SUNAT.",
+          "Registro auditable de entradas, salidas, reservas, asignaciones de lotes, conteos cíclicos, ajustes y órdenes de ensamblaje de kits.",
       },
       {
-        title: "Arquitectura Laravel + Inertia + React",
+        title: "Transferencias Multisucursal con Control de Diferencias",
         description:
-          "Experiencia SPA sin sacrificar la robustez de rutas, seguridad y ORM del ecosistema Laravel.",
+          "Flujo completo de solicitudes, despachos, recepciones y registro formal de discrepancias entre sucursales y ubicaciones de almacén.",
       },
       {
-        title: "Panel Administrativo Modular",
+        title: "Arquitectura PWA Offline-First & Sincronización",
         description:
-          "Gestión de roles, permisos, series de comprobantes e historial de documentos emitidos.",
+          "Persistencia local con Dexie (IndexedDB), cola de operaciones dependientes y motor de detección/resolución de conflictos al reconectar.",
+      },
+      {
+        title: "Seguridad Empresarial, Caja & Auditoría",
+        description:
+          "Autenticación por DNI, Passkeys (WebAuthn), 2FA/OTP, control de roles y permisos (Spatie RBAC), sesiones por dispositivo y cierres de caja versionados.",
       },
     ],
     technologies: [
@@ -335,74 +341,78 @@ export const PROJECTS: ProjectDetail[] = [
         name: "Laravel",
         iconKey: "laravel",
         layer: "Backend & Datos",
-        reason: "Lógica de negocio robusta, autenticación y gestión transaccional.",
+        reason: "Laravel 13 + PHP 8.3 para lógica transaccional, Kardex, RBAC, Fortify y auditoría.",
       },
       {
         name: "React",
         iconKey: "react",
         layer: "Frontend",
-        reason: "Formularios interactivos de facturación y tablas reactivas.",
+        reason: "Interfaz SPA reactiva vía Inertia.js v3 con componentes Radix UI y soporte PWA.",
       },
       {
         name: "TypeScript",
         iconKey: "typescript",
         layer: "Frontend",
-        reason: "Seguridad de tipos en cálculos de IGV, subtotales y comprobantes.",
+        reason: "Tipado estricto compartido con validaciones Zod y capa local offline en Dexie.",
       },
       {
         name: "TailwindCSS",
         iconKey: "tailwindcss",
         layer: "Frontend",
-        reason: "Interfaz limpia y componentes accesibles con Radix UI.",
+        reason: "Sistema visual v4 ágil para paneles operativos de inventario, ventas y sucursales.",
       },
     ],
-    coverImage: null,
+    coverImage: "/projects/simaq.png",
     mockups: [
       {
-        src: null,
-        title: "Panel de Emisión de Facturas",
-        caption: "Formulario de comprobantes con cálculo automático de impuestos y totales.",
+        src: "/mockups/sistema-multisucursal/desktop.png",
+        title: "SIMAQ · Vista Escritorio",
+        caption:
+          "Panel principal de escritorio para gestionar productos, compras, ventas, almacenes y movimientos Kardex en tiempo real.",
         device: "desktop",
+        standalone: true,
       },
       {
-        src: null,
-        title: "Historial y Estados SUNAT",
-        caption: "Seguimiento centralizado de comprobantes emitidos, aceptados y anulados.",
-        device: "desktop",
+        src: "/mockups/sistema-multisucursal/mobile.png",
+        title: "SIMAQ · Vista Móvil PWA",
+        caption:
+          "Interfaz móvil responsiva y offline-first para consultas rápidas de inventario, repuestos y operación en campo.",
+        device: "mobile",
+        standalone: true,
       },
     ],
     impact: [
       {
-        metric: "SUNAT",
-        label: "Flujo Estandarizado",
-        detail: "Estructura alineada con el proceso real de facturación electrónica en Perú.",
+        metric: "+80 Modelos",
+        label: "Dominio Empresarial",
+        detail: "Arquitectura relacional normalizada que cubre inventario, Kardex, compras, ventas y caja.",
       },
       {
-        metric: "0 Errores",
-        label: "Cálculo Automatizado",
-        detail: "Elimina errores manuales en cálculo de IGV, descuentos y numeración correlativa.",
+        metric: "Offline-First",
+        label: "Continuidad Operativa",
+        detail: "PWA con IndexedDB (Dexie) y cola de sincronización con manejo de conflictos.",
       },
       {
-        metric: "SPA + SSR",
-        label: "Experiencia Fluida",
-        detail: "Combina la velocidad de React con la solidez del backend Laravel vía Inertia.",
+        metric: "100% Auditable",
+        label: "Trazabilidad Multisucursal",
+        detail: "Cada lote, transferencia, ajuste, cierre de caja y sesión queda registrada en auditoría.",
       },
     ],
     challenges: [
       {
-        challenge: "Mantener integridad transaccional en numeración y totales de comprobantes.",
+        challenge: "Garantizar consistencia del Kardex y lotes al operar desde múltiples sucursales e incluso sin conexión.",
         resolution:
-          "Se centralizó la validación en el backend de Laravel con transacciones atómicas en base de datos.",
+          "Se estructuró un motor de operaciones sincronizables con dependencias (SyncOperation) y tabla de conflictos, manteniendo transacciones atómicas en el servidor.",
       },
       {
-        challenge: "Construir formularios complejos con múltiples ítems sin pérdida de rendimiento.",
+        challenge: "Combinar máxima seguridad de acceso con rapidez operativa en mostrador y almacén.",
         resolution:
-          "Se estructuraron componentes React controlados con Radix UI y cálculo reactivo en cliente.",
+          "Se integró acceso por DNI, Passkeys (WebAuthn), recuperación OTP, control de dispositivos autorizados y gestión de sesiones activas por usuario.",
       },
     ],
-    color: "from-rose-500/20 to-red-600/20",
+    color: "from-sky-500/20 to-blue-600/20",
     demoUrl: null,
-    githubUrl: "https://github.com/carlos5845/sistemadefacturacion",
+    githubUrl: "https://github.com/carlos5845/huarcaya",
   },
   {
     id: "04",
@@ -464,10 +474,10 @@ export const PROJECTS: ProjectDetail[] = [
         reason: "Transiciones y carruseles fluidos con estética gastronómica.",
       },
     ],
-    coverImage: "/projects/fondo-hero.png",
+    coverImage: "/projects/cevicheria-manolos.png",
     mockups: [
       {
-        src: "/projects/fondo-hero.png",
+        src: "/projects/cevicheria-manolos.png",
         title: "Hero Gastronómico",
         caption: "Portada inmersiva diseñada para abrir el apetito e invitar a explorar la carta.",
         device: "desktop",
@@ -511,222 +521,6 @@ export const PROJECTS: ProjectDetail[] = [
     color: "from-orange-500/20 to-amber-500/20",
     demoUrl: null,
     githubUrl: "https://github.com/carlos5845/menu",
-  },
-  {
-    id: "05",
-    slug: "gestion-inventario",
-    title: "Gestión de Inventario & Ventas",
-    tagline:
-      "Aplicación web integral para administrar inventario, ventas, facturación y clientes con dashboards analíticos en tiempo real.",
-    category: "Full Stack / Comercio & Analítica",
-    year: "2025",
-    role: "Desarrollador Full Stack",
-    type: "Sistema de Gestión Comercial",
-    status: "En Producción",
-    shortDescription:
-      "Aplicación web para administración integral de inventario, ventas, facturación y clientes con dashboards interactivos y sincronización en tiempo real.",
-    problem:
-      "Los negocios minoristas suelen perder control del stock por tallas/productos y carecen de visibilidad diaria sobre sus ventas e ingresos reales.",
-    solution:
-      "Se construyó una aplicación web desplegada en Vercel con Next.js, Supabase y gráficos Recharts para centralizar inventario, ventas, clientes y reportes ejecutivos.",
-    features: [
-      {
-        title: "Control de Stock y Productos",
-        description:
-          "Alta, edición y seguimiento de existencias con alertas visuales de inventario bajo.",
-      },
-      {
-        title: "Registro de Ventas y Facturación",
-        description:
-          "Actualización automática de stock al confirmar cada venta y registro histórico por cliente.",
-      },
-      {
-        title: "Dashboard con Analítica Visual",
-        description:
-          "Indicadores y gráficos con Recharts para monitorear ingresos, rotación y productos más vendidos.",
-      },
-    ],
-    technologies: [
-      {
-        name: "Next.js",
-        iconKey: "nextjs",
-        layer: "Frontend",
-        reason: "Aplicación rápida, SSR seguro y despliegue continuo en Vercel.",
-      },
-      {
-        name: "TypeScript",
-        iconKey: "typescript",
-        layer: "Frontend",
-        reason: "Integridad en cálculos de stock, ventas y validaciones con Zod.",
-      },
-      {
-        name: "Supabase",
-        iconKey: "supabase",
-        layer: "Backend & Datos",
-        reason: "Persistencia relacional PostgreSQL y autenticación de administradores.",
-      },
-      {
-        name: "TailwindCSS",
-        iconKey: "tailwindcss",
-        layer: "Frontend",
-        reason: "Dashboard limpio con componentes accesibles y modo claro/oscuro.",
-      },
-    ],
-    coverImage: null,
-    mockups: [
-      {
-        src: null,
-        title: "Dashboard de Ventas e Inventario",
-        caption: "Resumen visual de métricas diarias, ingresos y niveles de stock.",
-        device: "desktop",
-      },
-      {
-        src: null,
-        title: "Gestión de Clientes y Pedidos",
-        caption: "Listado filtrable con formularios validados para operaciones rápidas.",
-        device: "desktop",
-      },
-    ],
-    impact: [
-      {
-        metric: "En Vivo",
-        label: "Acceso desde la Nube",
-        detail: "Desplegado en Vercel para operar desde cualquier equipo sin instalaciones locales.",
-      },
-      {
-        metric: "Centralizado",
-        label: "Inventario + Ventas",
-        detail: "Unifica existencias, facturación y clientes en un único flujo operativo.",
-      },
-      {
-        metric: "Analítica",
-        label: "Decisiones con Datos",
-        detail: "Gráficos interactivos que facilitan identificar tendencias de compra.",
-      },
-    ],
-    challenges: [
-      {
-        challenge: "Validar formularios de inventario y ventas evitando registros inconsistentes.",
-        resolution:
-          "Se combinó React Hook Form con esquemas Zod compartidos y feedback inmediato.",
-      },
-      {
-        challenge: "Presentar reportes claros tanto en pantallas grandes como en tablets.",
-        resolution:
-          "Se diseñaron contenedores responsivos con Recharts y tablas adaptables.",
-      },
-    ],
-    color: "from-indigo-500/20 to-sky-500/20",
-    demoUrl: "https://sistema-de-gestion.vercel.app/",
-    githubUrl: "https://github.com/carlos5845/tienda-ofi",
-  },
-  {
-    id: "06",
-    slug: "lenet-ml",
-    title: "Red Neuronal Convolucional (LeNet)",
-    tagline:
-      "Implementación, entrenamiento y evaluación experimental de la arquitectura convolucional LeNet en Python y Jupyter Notebook.",
-    category: "Inteligencia Artificial & Datos",
-    year: "2026",
-    role: "Investigador & ML Developer",
-    type: "Proyecto de Deep Learning",
-    status: "Investigación",
-    shortDescription:
-      "Implementación y entrenamiento de arquitectura neuronal convolucional LeNet en notebooks interactivos para clasificación de imágenes y aprendizaje profundo.",
-    problem:
-      "Comprender a profundidad cómo las capas convolucionales, pooling y totalmente conectadas extraen patrones visuales requiere experimentar desde la arquitectura base.",
-    solution:
-      "Se desarrolló un entorno reproducible en Jupyter Notebook con Python para construir, entrenar, validar y visualizar métricas de desempeño de la arquitectura LeNet.",
-    features: [
-      {
-        title: "Arquitectura Convolucional Completa",
-        description:
-          "Definición estructurada de bloques convolucionales, funciones de activación y submuestreo.",
-      },
-      {
-        title: "Pipeline de Preprocesamiento y Entrenamiento",
-        description:
-          "Normalización de tensores, partición entrenamiento/validación y seguimiento por épocas.",
-      },
-      {
-        title: "Evaluación y Métricas de Clasificación",
-        description:
-          "Análisis de precisión, curvas de pérdida y matriz de confusión para diagnosticar sobreajuste.",
-      },
-    ],
-    technologies: [
-      {
-        name: "Python",
-        iconKey: "python",
-        layer: "IA & Ciencia de Datos",
-        reason: "Ecosistema estándar para ciencia de datos y aprendizaje profundo.",
-      },
-      {
-        name: "Jupyter",
-        iconKey: "jupyter",
-        layer: "Herramientas",
-        reason: "Experimentación interactiva, documentación y visualización paso a paso.",
-      },
-      {
-        name: "Scikit-Learn",
-        iconKey: "scikitlearn",
-        layer: "IA & Ciencia de Datos",
-        reason: "Métricas de evaluación, particionado y análisis de clasificación.",
-      },
-      {
-        name: "NumPy",
-        iconKey: "numpy",
-        layer: "IA & Ciencia de Datos",
-        reason: "Operaciones matriciales y manipulación eficiente de tensores.",
-      },
-    ],
-    coverImage: null,
-    mockups: [
-      {
-        src: null,
-        title: "Notebook de Arquitectura & Entrenamiento",
-        caption: "Flujo reproducible con definición de capas, hiperparámetros y logs por época.",
-        device: "desktop",
-      },
-      {
-        src: null,
-        title: "Curvas de Precisión y Validación",
-        caption: "Visualización de convergencia y desempeño sobre el conjunto de prueba.",
-        device: "desktop",
-      },
-    ],
-    impact: [
-      {
-        metric: "Reproducible",
-        label: "Investigación Documentada",
-        detail: "Notebook estructurado que permite replicar experimentos y ajustar hiperparámetros.",
-      },
-      {
-        metric: "Visión IA",
-        label: "Base de Deep Learning",
-        detail: "Consolida fundamentos sólidos en CNN aplicables a clasificación visual real.",
-      },
-      {
-        metric: "Métricas",
-        label: "Evaluación Rigurosa",
-        detail: "Seguimiento cuantitativo de pérdida y exactitud para evitar overfitting.",
-      },
-    ],
-    challenges: [
-      {
-        challenge: "Evitar sobreajuste al entrenar con conjuntos limitados de imágenes.",
-        resolution:
-          "Se ajustaron tasa de aprendizaje, normalización de entradas y monitoreo continuo sobre el set de validación.",
-      },
-      {
-        challenge: "Mantener el experimento legible y fácil de auditar.",
-        resolution:
-          "Se organizó el notebook en etapas claras: datos, arquitectura, entrenamiento y evaluación.",
-      },
-    ],
-    color: "from-teal-500/20 to-emerald-600/20",
-    demoUrl: null,
-    githubUrl: "https://github.com/carlos5845/letnet",
   },
 ];
 

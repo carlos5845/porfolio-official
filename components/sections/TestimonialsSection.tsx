@@ -34,9 +34,8 @@ export function TestimonialsSection() {
           item,
           { 
             opacity: 0, 
-            filter: "blur(20px)",
-            scale: 0.9,
-            y: 50
+            scale: 0.94,
+            y: 40
           },
           {
             scrollTrigger: {
@@ -46,7 +45,6 @@ export function TestimonialsSection() {
               scrub: 1,
             },
             opacity: 1,
-            filter: "blur(0px)",
             scale: 1,
             y: 0,
             ease: "power2.out",

@@ -106,10 +106,10 @@ export function EventsSection() {
   // 1. Scroll Animations with GSAP ScrollTrigger
   useGSAP(
     () => {
-      // Reveal header with subtle blur
+      // Reveal header smoothly (GPU-only transforms + opacity)
       gsap.fromTo(
         ".events-header",
-        { y: 50, opacity: 0, filter: "blur(10px)" },
+        { y: 40, opacity: 0 },
         {
           scrollTrigger: {
             trigger: ".events-header",
@@ -117,16 +117,15 @@ export function EventsSection() {
           },
           y: 0,
           opacity: 1,
-          filter: "blur(0px)",
-          duration: 1,
+          duration: 0.9,
           ease: "power3.out",
         },
       );
 
-      // Stagger reveal event cards with 3D feel
+      // Stagger reveal event cards (GPU-only transforms + opacity)
       gsap.fromTo(
         ".event-card",
-        { y: 80, scale: 0.94, opacity: 0, filter: "blur(12px)" },
+        { y: 60, scale: 0.96, opacity: 0 },
         {
           scrollTrigger: {
             trigger: ".events-grid",
@@ -135,9 +134,8 @@ export function EventsSection() {
           y: 0,
           scale: 1,
           opacity: 1,
-          filter: "blur(0px)",
-          duration: 1,
-          stagger: 0.12,
+          duration: 0.9,
+          stagger: 0.1,
           ease: "power3.out",
         },
       );
@@ -179,17 +177,15 @@ export function EventsSection() {
         .fromTo(
           ".lightbox-content",
           {
-            scale: 0.86,
-            y: 40,
+            scale: 0.9,
+            y: 30,
             opacity: 0,
-            filter: "blur(16px)",
           },
           {
             scale: 1,
             y: 0,
             opacity: 1,
-            filter: "blur(0px)",
-            duration: 0.6,
+            duration: 0.5,
             ease: "back.out(1.4)",
           },
           "<0.05",
@@ -256,11 +252,10 @@ export function EventsSection() {
     });
 
     tl.to(".lightbox-content", {
-      scale: 0.9,
-      y: 25,
+      scale: 0.92,
+      y: 20,
       opacity: 0,
-      filter: "blur(12px)",
-      duration: 0.25,
+      duration: 0.22,
       ease: "power2.in",
     }).to(
       ".lightbox-backdrop",
@@ -418,7 +413,7 @@ export function EventsSection() {
           {/* Animated Backdrop */}
           <div
             onClick={closeModal}
-            className="lightbox-backdrop absolute inset-0 bg-black/85 backdrop-blur-2xl cursor-pointer"
+            className="lightbox-backdrop absolute inset-0 bg-black/85 backdrop-blur-md cursor-pointer"
           />
 
           {/* Animated Modal Card */}

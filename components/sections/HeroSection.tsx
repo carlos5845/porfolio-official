@@ -17,6 +17,9 @@ export function HeroSection() {
       const split = new SplitText(".title", {
         type: "chars, words",
       });
+      const introSplit = new SplitText(".intro-logo", {
+        type: "chars",
+      });
       let dynamicSplit: SplitText | null = null;
       let rotatorTl: gsap.core.Timeline | null = null;
 
@@ -30,6 +33,7 @@ export function HeroSection() {
       ];
 
       let currentIndex = 0;
+      let isHeroVisible = true;
 
       const animateNextWord = () => {
         const dynamicWordEl = document.querySelector(".dynamic-word");
@@ -43,6 +47,7 @@ export function HeroSection() {
         dynamicSplit = new SplitText(dynamicWordEl, { type: "chars" });
 
         rotatorTl = gsap.timeline({
+          paused: !isHeroVisible,
           onComplete: () => {
             currentIndex = (currentIndex + 1) % words.length;
             animateNextWord();
@@ -52,25 +57,21 @@ export function HeroSection() {
         rotatorTl
           .fromTo(
             dynamicSplit.chars,
-            { y: 80, opacity: 0, filter: "blur(12px)", rotationX: -90 },
+            { y: 60, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              filter: "blur(0px)",
-              rotationX: 0,
-              duration: 0.8,
+              duration: 0.7,
               stagger: 0.03,
-              ease: "back.out(1.7)",
+              ease: "power3.out",
             },
           )
           .to(
             dynamicSplit.chars,
             {
-              y: -80,
+              y: -60,
               opacity: 0,
-              filter: "blur(12px)",
-              rotationX: 90,
-              duration: 0.6,
+              duration: 0.5,
               stagger: 0.02,
               ease: "power2.in",
             },
@@ -78,29 +79,59 @@ export function HeroSection() {
           );
       };
 
+      // Pausar rotador infinito cuando el Hero no está visible para ahorrar CPU/GPU
+      const visibilityTrigger = ScrollTrigger.create({
+        trigger: container.current,
+        start: "top bottom",
+        end: "bottom top",
+        onLeave: () => {
+          isHeroVisible = false;
+          rotatorTl?.pause();
+        },
+        onEnterBack: () => {
+          isHeroVisible = true;
+          rotatorTl?.play();
+        },
+      });
+
       // Intro Cinematic Curtain Animation
       const tl = gsap.timeline();
 
       // Bloquear scroll durante la animación
       document.body.style.overflow = "hidden";
 
-      tl.to(".intro-logo", {
-        opacity: 1,
-        duration: 1,
-        ease: "power2.out",
-      })
-        .to(".intro-logo", {
-          opacity: 0,
-          scale: 0.9,
-          duration: 0.6,
-          ease: "power2.in",
-        })
+      tl.set(".intro-logo", { opacity: 1 })
+        .fromTo(
+          introSplit.chars,
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.045,
+            duration: 0.55,
+            ease: "power3.out",
+          },
+        )
+        .to(
+          introSplit.chars,
+          {
+            opacity: 0,
+            y: -24,
+            stagger: 0.025,
+            duration: 0.4,
+            ease: "power2.in",
+          },
+          "+=0.35",
+        )
         .to(".intro-panel", {
           yPercent: -100,
           stagger: 0.08,
           duration: 1.2,
           ease: "power4.inOut",
         })
+        .add(() => {
+          window.dispatchEvent(new Event("hero-intro-done"));
+        }, "-=0.25")
         .set(".intro-loader", {
           display: "none",
           onComplete: () => {
@@ -112,7 +143,6 @@ export function HeroSection() {
           {
             opacity: 0,
             y: 50,
-            filter: "blur(10px)",
             stagger: 0.05,
             duration: 1,
             ease: "power4.out",
@@ -141,7 +171,9 @@ export function HeroSection() {
         }, "-=0.5");
 
       return () => {
+        visibilityTrigger.kill();
         split.revert();
+        introSplit.revert();
         if (dynamicSplit) dynamicSplit.revert();
         if (rotatorTl) rotatorTl.kill();
         document.body.style.overflow = ""; // Limpieza de seguridad
@@ -185,7 +217,7 @@ export function HeroSection() {
           {[1, 2, 3, 4, 5].map((i) => (
             <div
               key={i}
-              className="intro-panel w-1/5 h-screen bg-foreground absolute top-0"
+              className="intro-panel w-1/5 h-dvh bg-foreground absolute top-0 will-change-transform"
               style={{ left: `${(i - 1) * 20}%` }}
             ></div>
           ))}
@@ -200,6 +232,10 @@ export function HeroSection() {
         alt="Hero"
         width={1920}
         height={1080}
+        priority
+        loading="eager"
+        sizes="100vw"
+        quality={80}
         className="absolute top-0 left-0 w-full h-full object-cover opacity-80"
       />
       <div className="hero-content relative w-full h-full flex flex-col justify-end p-6 md:p-10 text-foreground section origin-bottom">
