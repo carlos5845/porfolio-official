@@ -12,12 +12,10 @@ const testimonials = [
   {
     quote: "La atención al detalle y la calidad del código superaron todas nuestras expectativas. Una verdadera experiencia digital.",
     name: "Elena Rodríguez",
-    role: "CEO, TechStart",
   },
   {
     quote: "Transformó completamente nuestra identidad web. Las animaciones y el rendimiento son de primer nivel.",
     name: "Marcos Silva",
-    role: "Director Creativo, Studio Minimal",
   },
 ];
 
@@ -75,8 +73,7 @@ export function TestimonialsSection() {
               &ldquo;{test.quote}&rdquo;
             </h3>
             <div className="flex flex-col items-center">
-              <p className="text-xl font-bold text-foreground mb-1">{test.name}</p>
-              <p className="text-muted-foreground font-mono uppercase tracking-widest text-sm">{test.role}</p>
+              <p className="text-xl font-bold text-foreground">{test.name}</p>
             </div>
           </div>
         ))}

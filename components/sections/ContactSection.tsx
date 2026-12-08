@@ -4,7 +4,7 @@ import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Linkedin } from "@thesvg/react";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 import owo from "@/public/profile/owo.png";
@@ -101,8 +101,7 @@ export function ContactSection() {
 
       <div className="max-w-7xl mx-auto w-full relative z-10 footer-content flex flex-col items-center text-center">
         <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-[0.3em] text-primary mb-6">
-          <MapPin className="w-4 h-4" />
-          <span>Puno, Perú · Disponible para Proyectos</span>
+          <span>Disponible para Proyectos</span>
         </div>
 
         <p className="text-xl md:text-2xl font-mono uppercase tracking-[0.3em] text-muted-foreground mb-6">
@@ -166,8 +165,6 @@ export function ContactSection() {
 
           <div className="text-sm font-light text-muted-foreground flex gap-4 uppercase tracking-widest">
             <span>© {new Date().getFullYear()} Carlos David Quispe Chata</span>
-            <span className="text-border">|</span>
-            <span>Puno, Perú</span>
           </div>
         </div>
       </div>

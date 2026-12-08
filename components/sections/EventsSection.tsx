@@ -39,7 +39,7 @@ const EVENTS_DATA: EventItem[] = [
     category: "Congreso",
     role: "Participante Activo",
     location: "Universidad de Lima, Perú",
-    date: "2025",
+    date: "2026",
     description:
       "Participación en sesiones prácticas, laboratorios de ciencia de datos, analítica avanzada e Inteligencia Artificial junto a ponentes y estudiantes en la Universidad de Lima.",
     image: "/events/congreso-ulima.jpg",
@@ -52,7 +52,7 @@ const EVENTS_DATA: EventItem[] = [
     category: "Congreso",
     role: "Participante · EPIS UNAP",
     location: "UNA Puno · Posgrado",
-    date: "Nov 2025",
+    date: "2026",
     description:
       "Conferencias magistrales en Inteligencia Artificial, Hackathon, workshops técnicos y concurso de proyectos estudiantiles en la Universidad Nacional del Altiplano.",
     image: "/events/coinsi-2025.webp",
