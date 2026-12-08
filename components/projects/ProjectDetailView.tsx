@@ -218,13 +218,18 @@ export function ProjectDetailView({
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Rising sheet depth effect: as content sheet covers the sticky hero image,
-        // the image subtly scales back, dims under a veil, and hides the scroll cue
+        // Garantizar imagen 100% nítida (sin sombreado) al llegar al tope
+        gsap.set(".hero-cover-veil", { opacity: 0 });
+        gsap.set(".hero-parallax-layer", { scale: 1, yPercent: 0 });
+
+        if (!canReveal) return;
+
+        // Rising sheet depth effect: solo comienza a atenuar cuando el usuario hace scroll
         const coverTl = gsap.timeline({
           scrollTrigger: {
             trigger: ".project-content-sheet",
-            start: "top bottom",
-            end: "top top",
+            start: "top 90%",
+            end: "top 15%",
             scrub: 1,
           },
         });
@@ -233,8 +238,8 @@ export function ProjectDetailView({
           .to(
             ".hero-parallax-layer",
             {
-              scale: 1.06,
-              yPercent: 6,
+              scale: 1.05,
+              yPercent: 5,
               ease: "none",
             },
             0,
@@ -242,7 +247,7 @@ export function ProjectDetailView({
           .to(
             ".hero-cover-veil",
             {
-              opacity: 0.72,
+              opacity: 0.6,
               ease: "none",
             },
             0,
@@ -316,7 +321,7 @@ export function ProjectDetailView({
 
       return () => mm.revert();
     },
-    { scope: containerRef, dependencies: [project.slug] },
+    { scope: containerRef, dependencies: [canReveal, project.slug] },
   );
 
   return (

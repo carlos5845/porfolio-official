@@ -35,65 +35,42 @@ export interface EventItem {
 const EVENTS_DATA: EventItem[] = [
   {
     id: "01",
-    title: "Congreso Nacional de Ingeniería de Sistemas (CONEISC)",
+    title: "Congreso de Ciencia de Datos — Universidad de Lima",
     category: "Congreso",
     role: "Participante Activo",
-    location: "Puno / Arequipa, Perú",
-    date: "2024",
+    location: "Universidad de Lima, Perú",
+    date: "2025",
     description:
-      "Conferencias magistrales sobre arquitecturas modernas de microservicios, bases de datos distribuidas y tendencias emergentes en Inteligencia Artificial aplicada.",
-    image: "/events/programa.png",
+      "Participación en sesiones prácticas, laboratorios de ciencia de datos, analítica avanzada e Inteligencia Artificial junto a ponentes y estudiantes en la Universidad de Lima.",
+    image: "/events/congreso-ulima.jpg",
     colSpan: "col-span-1 md:col-span-2",
-    color: "from-blue-600/30 via-indigo-950 to-background",
-  },
-  {
-    id: "02",
-    title: "Hackathon de Innovación & Soluciones Regionales",
-    category: "Hackathon",
-    role: "Equipo Backend",
-    location: "Puno, Perú",
-    date: "2024",
-    description:
-      "Desarrollo intensivo de plataformas para automatización administrativa y trazabilidad de inventarios con Laravel y bases relacionales.",
-    image: "/events/pro2.png",
-    colSpan: "col-span-1 md:col-span-1",
     color: "from-orange-600/30 via-amber-950 to-background",
   },
   {
-    id: "03",
-    title: "Workshop: Machine Learning & Redes Neuronales",
-    category: "Workshop",
-    role: "Investigador & Tallerista",
-    location: "UNA Puno",
-    date: "2024",
-    description:
-      "Sesión práctica de entrenamiento y ajuste de un Perceptrón Multicapa (MLP) para clasificación de semillas y datos biológicos en Python.",
-    colSpan: "col-span-1 md:col-span-1",
-    color: "from-emerald-600/30 via-teal-950 to-background",
-  },
-  {
-    id: "04",
-    title: "Encuentro de Comunidades Tech & Open Source",
-    category: "Comunidad",
-    role: "Comunidad Dev",
-    location: "Puno, Perú",
-    date: "2023",
-    description:
-      "Networking y mesas redondas sobre flujos de trabajo profesionales con Git, automatización en entornos Linux y arquitectura de APIs REST limpias.",
-    colSpan: "col-span-1 md:col-span-1",
-    color: "from-purple-600/30 via-pink-950 to-background",
-  },
-  {
-    id: "05",
-    title: "Jornadas Académicas de Sistemas & Bases de Datos",
+    id: "02",
+    title: "V Congreso Internacional de Ingeniería de Sistemas (COINSI 2025)",
     category: "Congreso",
-    role: "Estudiante UNA",
-    location: "Univ. Nacional del Altiplano",
-    date: "2023",
+    role: "Participante · EPIS UNAP",
+    location: "UNA Puno · Posgrado",
+    date: "Nov 2025",
     description:
-      "Capacitación especializada en modelado relacional de alta fidelidad, normalización, optimización de consultas SQL en PostgreSQL y consistencia ACID.",
+      "Conferencias magistrales en Inteligencia Artificial, Hackathon, workshops técnicos y concurso de proyectos estudiantiles en la Universidad Nacional del Altiplano.",
+    image: "/events/coinsi-2025.webp",
     colSpan: "col-span-1 md:col-span-1",
-    color: "from-cyan-600/30 via-blue-950 to-background",
+    color: "from-sky-600/30 via-blue-950 to-background",
+  },
+  {
+    id: "03",
+    title: "VI COINSI 2026 & Concurso 'La Copa Sistemas' — UNA Puno",
+    category: "Hackathon",
+    role: "Participante · Copa Sistemas",
+    location: "UNA Puno, Perú",
+    date: "Nov 2026",
+    description:
+      "Participación en el VI Congreso Internacional de Ingeniería de Sistemas (EPIS–UNAP) y en el concurso de Vibe Coding 'La Copa Sistemas', conectando innovación, IA y comunidad estudiantil.",
+    image: "/events/coinsi_2026_epis_unap_hq_ba5baec5f0.png",
+    colSpan: "col-span-1 md:col-span-3",
+    color: "from-blue-600/30 via-indigo-950 to-background",
   },
 ];
 
@@ -437,7 +414,7 @@ export function EventsSection() {
                   src={selectedEvent.image}
                   alt={selectedEvent.title}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                 />
               ) : (
                 <div

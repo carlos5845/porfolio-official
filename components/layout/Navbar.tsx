@@ -12,11 +12,12 @@ gsap.registerPlugin(useGSAP, SplitText);
 
 export default function Navbar() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [introDone, setIntroDone] = useState(false);
+  const isReady = pathname !== "/" || introDone;
   const { navigateWithCurtain } = usePageTransition();
 
   const handleTransition = (
@@ -30,15 +31,29 @@ export default function Navbar() {
     });
   };
 
+  // En Home espera el fin de la cortina inicial; en subpáginas siempre está listo
+  useEffect(() => {
+    if (isReady) return;
+
+    const handleReady = () => setIntroDone(true);
+    window.addEventListener("hero-intro-done", handleReady, { once: true });
+    const fallback = setTimeout(handleReady, 3800);
+
+    return () => {
+      window.removeEventListener("hero-intro-done", handleReady);
+      clearTimeout(fallback);
+    };
+  }, [isReady]);
+
   useGSAP(
     () => {
-      if (!navRef.current || !brandRef.current || !menuBtnRef.current) return;
+      if (!isReady || !brandRef.current || !menuBtnRef.current) return;
 
       const split = new SplitText(brandRef.current, {
         type: "chars",
       });
 
-      const tl = gsap.timeline({ paused: true });
+      const tl = gsap.timeline();
 
       tl.fromTo(
         split.chars,
@@ -63,33 +78,11 @@ export default function Navbar() {
         0.16,
       );
 
-      let played = false;
-      const triggerOnce = () => {
-        if (played) return;
-        played = true;
-        if (navRef.current) {
-          gsap.set(navRef.current, { opacity: 1 });
-        }
-        tl.play(0);
-      };
-
-      let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
-
-      if (pathname === "/") {
-        window.addEventListener("hero-intro-done", triggerOnce, { once: true });
-        fallbackTimer = setTimeout(triggerOnce, 3800);
-      } else {
-        fallbackTimer = setTimeout(triggerOnce, 100);
-      }
-
       return () => {
-        window.removeEventListener("hero-intro-done", triggerOnce);
-        if (fallbackTimer) clearTimeout(fallbackTimer);
-        tl.kill();
         split.revert();
       };
     },
-    { scope: containerRef },
+    { scope: containerRef, dependencies: [isReady] },
   );
 
   useEffect(() => {
@@ -110,8 +103,9 @@ export default function Navbar() {
   return (
     <div className="" ref={containerRef}>
       <nav
-        ref={navRef}
-        className="nav-bar opacity-0 fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-8 py-6 bg-transparent text-foreground"
+        className={`nav-bar fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-8 py-6 bg-transparent text-foreground transition-opacity duration-200 ${
+          isReady ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
       >
         <Link
           ref={brandRef}
