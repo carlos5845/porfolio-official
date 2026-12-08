@@ -735,13 +735,16 @@ export function ProjectDetailView({
               </h3>
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/#contact"
-                onClick={(e) => handleLinkClick(e, "/#contact")}
+              <a
+                href={`https://wa.me/51907930586?text=${encodeURIComponent(
+                  `Hola Carlos, vi tu proyecto "${project.title}" en tu portafolio y me gustaría conversar contigo.`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm md:text-base hover:opacity-90 transition-opacity"
               >
                 Contactar <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              </a>
               <Link
                 href="/#projects"
                 onClick={(e) => handleLinkClick(e, "/#projects")}

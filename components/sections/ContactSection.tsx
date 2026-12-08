@@ -117,12 +117,15 @@ export function ContactSection() {
         </div>
 
         <a
-          href="mailto:contacto@carlosdavid.dev"
+          href="https://wa.me/51907930586?text=Hola%20Carlos%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo."
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block"
         >
           <button
             ref={buttonRef}
-            className="group relative flex items-center justify-center w-40 h-40 md:w-56 md:h-56 rounded-full bg-primary text-primary-foreground font-bold text-lg md:text-2xl tracking-wider uppercase overflow-hidden transition-colors hover:bg-foreground hover:text-background shadow-2xl"
+            type="button"
+            className="group relative flex items-center justify-center w-40 h-40 md:w-56 md:h-56 rounded-full bg-primary text-primary-foreground font-bold text-lg md:text-2xl tracking-wider uppercase overflow-hidden transition-colors hover:bg-foreground hover:text-background shadow-2xl cursor-pointer"
           >
             <span className="relative z-10 flex items-center gap-2">
               Escríbeme{" "}
